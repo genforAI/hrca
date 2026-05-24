@@ -1,0 +1,66 @@
+HRCA Release v0.2.1 — License Statement
+=====================================
+
+This package contains three categories of artifacts with different licenses.
+
+(1) Documentation, diagrams, and prose
+--------------------------------------
+
+Licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0).
+
+Scope:
+  README.md
+  WHITE_PAPER.md
+  RELEASE_INDEX.md
+  RELEASE_MANIFEST.md
+  RELEASE_NOTES_v0.2.md
+  RELEASE_NOTES_v0.2.1.md
+  README.zh-CN.md
+  WHITE_PAPER.zh-CN.md
+  CITATION.cff
+  CONTRIBUTING.md
+  CODE_OF_CONDUCT.md
+  LICENSE_RECOMMENDATION.md
+  docs/**/*.md
+  diagrams/**/*.mmd
+  experiments/**/*.md
+  eval/**/*.md
+  reference/**/*.md
+
+You are free to share and adapt these works for any purpose, including
+commercial use, provided you give appropriate credit, indicate if changes
+were made, and link to the license.
+
+License text: https://creativecommons.org/licenses/by/4.0/legalcode
+Human-readable summary: https://creativecommons.org/licenses/by/4.0/
+
+(2) Schemas and reference skeletons
+-----------------------------------
+
+Licensed under the Apache License, Version 2.0.
+
+Scope:
+  spec/**/*.yaml
+  spec/**/*.md (the machine-readable interface specifications)
+  reference/**/* (when populated with code)
+
+License text: https://www.apache.org/licenses/LICENSE-2.0
+
+(3) Bibliographic data
+----------------------
+
+REFERENCES.bib is published under CC0 1.0 Universal (Public Domain
+Dedication) to maximize reuse in citation tooling.
+
+License text: https://creativecommons.org/publicdomain/zero/1.0/
+
+------------------------------------------------------------------------
+
+NOTICE: This LICENSE file describes the selected license configuration as of
+v0.2.1. Forks may adopt a different configuration. SPDX-License-Identifier
+headers are present on key top-level and specification files; other files
+follow the category scopes listed above.
+
+If no alternative policy has been adopted, the dual configuration above is the
+recommended default. See LICENSE_RECOMMENDATION.md for rationale and options.

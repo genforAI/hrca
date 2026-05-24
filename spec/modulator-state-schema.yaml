@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+# HRCA Modulator State Schema — v0.2
+# License: CC BY 4.0 (documentation surface) / Apache-2.0 (as a machine-readable schema)
+
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "https://hrca.example/schemas/modulator-state-v0.2.yaml"
+title: "HRCA Modulator State Vector"
+type: object
+additionalProperties: false
+properties:
+  cautious:               { type: number, minimum: 0.0, maximum: 1.0 }
+  protective:             { type: number, minimum: 0.0, maximum: 1.0 }
+  high_force:             { type: number, minimum: 0.0, maximum: 1.0 }
+  fatigue:                { type: number, minimum: 0.0, maximum: 1.0 }
+  pain_like_avoidance:
+    type: object
+    description: >
+      Per-DOF avoidance scalar; maps a per-embodiment DOF identifier
+      (e.g., "joint:left_shoulder_pitch") to a scalar in [0, 1].
+    additionalProperties: { type: number, minimum: 0.0, maximum: 1.0 }
+  high_precision:         { type: number, minimum: 0.0, maximum: 1.0 }
+  high_task_commitment:   { type: number, minimum: 0.0, maximum: 1.0 }
+  stability_recovery:     { type: number, minimum: 0.0, maximum: 1.0 }
+  energy_saving:          { type: number, minimum: 0.0, maximum: 1.0 }
+required: [cautious, protective, high_force, fatigue, high_precision]

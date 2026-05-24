@@ -1,0 +1,20 @@
+%% SPDX-License-Identifier: CC-BY-4.0
+flowchart TD
+    START["Control tick begins"] --> SENSE["Read sensors and proposed command"]
+    SENSE --> HARM["Layer 1 evaluates harm predicates"]
+    HARM --> Q1{"Unacceptable harm risk?"}
+    Q1 -->|"Yes"| VETO["L1 intervention"]
+    VETO --> R1["Suppress, limit, unload, release, withdraw, freeze, brace, safe stop"]
+    R1 --> LOG["Write Reflex Event Ledger entry"]
+    LOG --> EXEC_SAFE["Execute harm-bounded reflex command"]
+    EXEC_SAFE --> END["Return to monitoring"]
+
+    Q1 -->|"No"| Q2{"Command is valid Layer 2 primitive output?"}
+    Q2 -->|"Yes"| PROJECT["Project through Arbitration Plane"]
+    Q2 -->|"No"| Q3{"Layer 3 request can be expressed by allowed primitives?"}
+    Q3 -->|"Yes"| COMPOSE["Compose allowed primitives and recheck L1"]
+    Q3 -->|"No"| REFUSE["Refuse command and report reason"]
+    COMPOSE --> HARM
+    PROJECT --> EXEC["Send command to actuator interface"]
+    EXEC --> MON["Continuous L1 monitoring during execution"]
+    MON --> HARM

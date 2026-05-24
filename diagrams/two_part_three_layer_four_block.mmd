@@ -1,0 +1,27 @@
+%% SPDX-License-Identifier: CC-BY-4.0
+flowchart TB
+    subgraph PARTA["Part A: General Control Architecture"]
+        L1["Block 1 and Layer 1: Harm-Reflex Constraint"]
+        L2["Block 2 and Layer 2: Neuromodulated Motor Primitives"]
+        L3["Block 3 and Layer 3: RL and AI Strategy"]
+        L1 -->|"constitutional priority over"| L2
+        L2 -->|"execution substrate beneath"| L3
+    end
+
+    subgraph PARTB["Part B: Morphology-Specific Artificial Nervous Body"]
+        B4["Block 4: Embodiment-specific organization of L1, L2, and L3"]
+        ARM["Arms"]
+        MOB["Mobile robots"]
+        DRONE["Drones"]
+        QUAD["Quadrupeds"]
+        HUM["Humanoids"]
+    end
+
+    PARTA --> B4
+    B4 --> ARM
+    B4 --> MOB
+    B4 --> DRONE
+    B4 --> QUAD
+    B4 --> HUM
+    NOTE["Block 4 is not a fourth priority layer"]
+    B4 --> NOTE

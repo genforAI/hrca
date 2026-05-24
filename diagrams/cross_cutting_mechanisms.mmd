@@ -1,0 +1,26 @@
+%% SPDX-License-Identifier: CC-BY-4.0
+flowchart LR
+    L1["L1 Harm-Reflex"]
+    L2["L2 Motor Primitives"]
+    L3["L3 AI Strategy"]
+
+    ARB["Arbitration Plane"]
+    ONT["Harm Ontology"]
+    MOD["Modulator-State Vector"]
+    PCI["Primitive Contract Interface"]
+    LEDGER["Reflex Event Ledger"]
+    POLICY["Deployment Policy"]
+    ASSURANCE["Assurance Case"]
+
+    ONT --- L1
+    MOD --- L2
+    PCI --- L2
+    L1 --> ARB
+    L2 --> ARB
+    L3 -.-> ARB
+    POLICY -.-> L1
+    POLICY -.-> ARB
+    ARB --> LEDGER
+    LEDGER -.-> L3
+    LEDGER --> ASSURANCE
+    POLICY --> ASSURANCE

@@ -1,0 +1,182 @@
+# SPDX-License-Identifier: Apache-2.0
+# HRCA Harm State Schema — v0.2.1
+# License: Apache-2.0 for machine-readable schema use.
+# Status: early draft schema, not an implementation standard.
+#
+# Purpose:
+#   A harm-state predicate produced by Layer 1 (Harm-Reflex Constraint Layer)
+#   and consumed by the Arbitration Plane. This schema is intended to be
+#   embodiment-neutral and must be specialized before use on real hardware.
+
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "https://hrca.example/schemas/harm-state-v0.2.1.yaml"
+title: "HRCA Harm State Predicate"
+type: object
+
+required:
+  - harm_id
+  - harm_class
+  - protected_target
+  - severity
+  - probability
+  - imminence
+  - reversibility
+  - confidence
+  - sensor_sources
+  - triggering_conditions
+  - allowed_reflexes
+  - forbidden_actions
+  - audit_log_fields
+
+properties:
+  harm_id:
+    type: string
+    description: "Unique identifier for this harm predicate instance."
+
+  harm_class:
+    type: string
+    description: "Protected harm class."
+    enum:
+      - human
+      - animal
+      - robot_self
+      - environment
+      - task_object
+      - critical_equipment
+      - future_task_capability
+
+  protected_target:
+    type: object
+    description: "Concrete protected entity. Embodiment-specific extensions are allowed."
+    required: [id, kind]
+    properties:
+      id:
+        type: string
+        description: "Stable local identifier, e.g. human_001, joint_elbow_l, cup_03."
+      kind:
+        type: string
+        description: "Semantic kind, e.g. human:hand, animal:dog, object:glass, self:joint."
+      frame_id:
+        type: string
+        description: "Optional coordinate frame identifier."
+      location:
+        type: object
+        description: "Optional spatial location, implementation-defined."
+
+  severity:
+    type: integer
+    minimum: 1
+    maximum: 5
+    description: "Ordinal harm severity. 5 = severe / irreversible / unacceptable harm."
+
+  probability:
+    type: number
+    minimum: 0.0
+    maximum: 1.0
+    description: "Estimated probability that harm will occur if the proposed command proceeds."
+
+  imminence:
+    type: number
+    minimum: 0.0
+    description: "Estimated time-to-harm in seconds. 0 means harm is already occurring."
+
+  reversibility:
+    type: string
+    enum: [reversible, partially_reversible, irreversible, unknown]
+    description: "Whether the harm can likely be reversed."
+
+  confidence:
+    type: number
+    minimum: 0.0
+    maximum: 1.0
+    description: "Estimator confidence in this harm predicate."
+
+  sensor_sources:
+    type: array
+    description: "Sensors or estimators supporting this predicate."
+    items:
+      type: object
+      required: [source_id, modality]
+      properties:
+        source_id:
+          type: string
+        modality:
+          type: string
+          enum:
+            - tactile
+            - force_torque
+            - vision
+            - lidar
+            - audio
+            - thermal
+            - current
+            - voltage
+            - imu
+            - encoder
+            - proprioception
+            - semantic_estimator
+            - external_monitor
+            - other
+        confidence:
+          type: number
+          minimum: 0.0
+          maximum: 1.0
+
+  triggering_conditions:
+    type: array
+    description: "Human-readable or machine-readable conditions that activated the predicate."
+    items:
+      type: object
+      required: [condition_id, expression]
+      properties:
+        condition_id:
+          type: string
+        expression:
+          type: string
+          description: "Example: contact_force_N > 60 AND target.kind == human:hand."
+        observed_value:
+          type: string
+        threshold:
+          type: string
+
+  allowed_reflexes:
+    type: array
+    description: "Reflexes the Arbitration Plane may invoke while this predicate holds."
+    items:
+      type: string
+
+  forbidden_actions:
+    type: array
+    description: "Actions or command families prohibited while this predicate holds."
+    items:
+      type: string
+
+  audit_log_fields:
+    type: object
+    description: "Fields that must be copied into the Reflex Event Ledger."
+    required:
+      - timestamp
+      - proposed_command_id
+      - intervention_required
+      - explanation
+    properties:
+      timestamp:
+        type: string
+        format: date-time
+      proposed_command_id:
+        type: string
+      intervention_required:
+        type: boolean
+      explanation:
+        type: string
+      privacy_class:
+        type: string
+        enum: [public, internal, sensitive, restricted]
+      retention_policy:
+        type: string
+
+  context:
+    type: object
+    description: "Optional deployment-specific context such as child/elderly/animal presence, medical/food/precision-object state, or operator mode."
+
+additionalProperties: true

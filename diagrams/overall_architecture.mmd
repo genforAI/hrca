@@ -1,0 +1,46 @@
+%% SPDX-License-Identifier: CC-BY-4.0
+flowchart TB
+    WORLD["Physical world: humans, animals, robot body, task objects, equipment, environment"]
+
+    subgraph SENSE["Multi-modal sensing"]
+        S1["Proprioception"]
+        S2["Tactile and e-skin"]
+        S3["Vision, LiDAR, audio"]
+        S4["Thermal, current, battery"]
+        S5["IMU and vestibular-like state"]
+    end
+
+    subgraph L1["Layer 1: Harm-Reflex Constraint"]
+        H1["Harm ontology and risk estimator"]
+        H2["Reflex library"]
+        H3["Veto, suppress, rewrite"]
+    end
+
+    subgraph L2["Layer 2: Neuromodulated Motor Primitives"]
+        P1["Primitive bank"]
+        P2["Modulator-state vector"]
+        P3["Local feedback loops"]
+    end
+
+    subgraph L3["Layer 3: RL and AI Strategy"]
+        A1["Goals and task plans"]
+        A2["Primitive selection"]
+        A3["Parameter proposals"]
+        A4["Long-horizon learning"]
+    end
+
+    ARB["Arbitration Plane"]
+    LEDGER["Reflex Event Ledger"]
+    ACT["Actuators"]
+
+    WORLD --> SENSE
+    SENSE --> L1
+    SENSE --> L2
+    SENSE --> L3
+    L3 -->|"selects and modulates"| L2
+    L3 -.->|"requests; cannot bypass"| L1
+    L2 -->|"nominal command"| ARB
+    L1 -->|"constraints and reflex authority"| ARB
+    ARB --> ACT
+    ARB --> LEDGER
+    ACT --> WORLD

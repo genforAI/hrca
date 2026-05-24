@@ -1,0 +1,31 @@
+%% SPDX-License-Identifier: CC-BY-4.0
+flowchart LR
+    CORE["HRCA core: L1 plus L2 plus L3"]
+
+    CORE --> ARM["Manipulator nervous body"]
+    ARM --> ARM1["L1: pinch, collision, joint, object harm"]
+    ARM --> ARM2["L2: reach, grasp, release, impedance, retract"]
+
+    CORE --> MOB["Mobile robot nervous body"]
+    MOB --> MOB1["L1: pedestrian, animal, cliff, speed separation"]
+    MOB --> MOB2["L2: brake, steer, dock, avoid"]
+
+    CORE --> DRONE["Drone nervous body"]
+    DRONE --> DRONE1["L1: propeller hazard, geofence, battery, collision"]
+    DRONE --> DRONE2["L2: hover, brake, land, stabilize"]
+
+    CORE --> QUAD["Quadruped nervous body"]
+    QUAD --> QUAD1["L1: fall, foot contact, joint overload, human proximity"]
+    QUAD --> QUAD2["L2: gait CPGs, foot placement, stumble recovery"]
+
+    CORE --> UUV["Underwater nervous body"]
+    UUV --> UUV1["L1: pressure, leak, tether, thruster fault"]
+    UUV --> UUV2["L2: buoyancy, station keeping, swim primitives"]
+
+    CORE --> SNAKE["Snake or continuum nervous body"]
+    SNAKE --> SNAKE1["L1: entanglement, segment overforce, kink"]
+    SNAKE --> SNAKE2["L2: undulation, sidewinding, climb"]
+
+    CORE --> HUM["Humanoid full-body nervous body"]
+    HUM --> HUM1["L1: skin, head, hand, fall, heat, human-contact reflexes"]
+    HUM --> HUM2["L2: gait, posture, vestibular, fine hand primitives"]
